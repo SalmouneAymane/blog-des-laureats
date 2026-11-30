@@ -18,17 +18,31 @@ We will turn what we learn into practical next steps.
 
 ---
 
-## Presentation plan
+## Introduction
 
-1. Distinguish the product-focused Review from the team-focused Retrospective.
-2. Demonstrate catalog browsing and search against the Definition of Done.
-3. Capture user feedback and update the Product Backlog.
-4. Reflect on the Sprint and choose measurable improvements.
+Our Music Platform Sprint delivers a catalog listeners can browse and search by title or artist.
+
+At Sprint close, we demonstrate the working increment, gather feedback, and reflect on how the team worked.
 
 <!--
-First, we will clarify the purpose of each event.
-Then, we will walk through a realistic listener scenario.
-Finally, we will convert feedback and reflection into actions.
+Our example is a Music Platform with catalog browsing and search.
+We will review what the increment delivers to listeners.
+We will also identify ways the team can improve its work.
+-->
+
+---
+
+## Plan
+
+1. Review the increment.
+2. Gather user feedback.
+3. Reflect on the Sprint.
+4. Choose improvement actions.
+
+<!--
+First, we will demonstrate the product and hear from users.
+Next, we will reflect on how the Sprint went.
+Finally, we will agree on measurable improvements.
 -->
 
 ---
