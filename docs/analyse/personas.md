@@ -3,100 +3,101 @@
 
 ## Primary and Secondary Personas
 
-- A **Primary Persona** represents a main audience whose needs should guide the product. For the Laureates’ Blog, there are two primary personas: **Youssef**, a learner seeking practical guidance, and **Sara**, a graduate who wants to share career and technical experience. The blog must support both learning from articles and contributing them.
-- A **Secondary Persona** represents another important user whose needs support the primary audiences. **Karim**, the trainer and moderator, helps ensure that articles are relevant, accurate, and ready for publication.
+- A **Primary Persona** represents a main audience whose needs should guide the product. For the Laureates’ Blog, the primary personas are **Israa**, a learner looking for practical guidance, and **Amine**, an employed graduate who wants to share his experience.
+- A **Secondary Persona** represents another important user whose needs support the primary audiences. **Khawla**, the trainer and moderator, reviews articles and helps ensure they are useful and ready for publication.
 
-## Primary Persona — Youssef (Learner)
+## Primary Persona — Israa (Learner)
 
 ### Identity
 
-- **Name:** Youssef
-- **Age:** 21
-- **Role:** Second-year Web Development student
-- **Background:** Preparing for his first internship and upcoming technical interviews.
-- **Illustrative quote, not a real user verbatim:** “I want practical advice from graduates so I know what to expect and how to prepare.”
+- **Name:** Israa
+- **Age:** 18
+- **Role:** Learner seeking feedback and guidance from graduates
+- **Background:** Preparing for a first internship and technical interviews.
+- **Illustrative quote, not a real user verbatim:** “I want practical advice from graduates so I know what to expect before my first interview.”
 
 ### Profile and Daily Context
 
-Youssef is building his technical skills while preparing to enter the job market. He looks for concrete guidance about internships, technical interviews, and professional expectations. He may search Google or YouTube for tutorials and read articles on his phone during his commute. The local relevance and trustworthiness of advice matter to him, but these details should be validated through research.
+Israa is building her technical skills and looking for guidance as she prepares to enter the job market. She searches Google and YouTube for tutorials and examples, often reading on her phone during her commute. She is especially interested in concrete experiences that reflect her training and the local job market.
 
 ### Key Goals and Motivations
 
 - Understand what to expect in a first internship and technical interview.
-- Learn from graduates’ real career and technical experiences.
-- Find practical guidance that relates to his training and the local job market.
-- Prepare confidently and identify useful next steps for his career.
+- Learn from graduates’ concrete career experiences.
+- Find advice relevant to her training and the local job market.
+- Feel more prepared by knowing what to practice and what questions to expect.
 
 ### Frustrations and Blockers (Pains)
 
-- Advice found online may be generic or lack local context.
-- Useful information may be scattered across search results, videos, and social platforms.
-- He may feel anxious about interviews and unsure what to practice.
-- Reading on a phone can be inconvenient if articles are difficult to navigate.
+- Search results and tutorials may lack local context.
+- Useful guidance can be scattered across websites and videos.
+- She may feel anxious about interviews and unsure how to prepare.
+- Advice that is not based on real experience may feel too generic to apply.
 
 ### Concrete Usage Scenario
 
-Youssef is preparing for an internship interview and wants to know what technical questions he might face. On his phone, he opens the Laureates’ Blog and browses articles tagged with topics such as internships and technical interviews. He reads a graduate’s account of preparing for a first interview, notes the practical advice, and follows a related article about a first work experience. He uses these examples to plan what to practice before his interview.
+Israa is preparing for her first technical interview. During her commute, she opens the Laureates’ Blog on her phone and browses articles about internships and technical interviews. She reads a graduate’s account of preparing for an interview, saves the practical advice, and uses it to plan what to review that evening. The scenario reflects the empathy map’s profile and should be validated with learners.
 
-## Primary Persona — Sara (Employed Graduate)
+## Primary Persona — Amine (Employed Graduate)
 
 ### Identity
 
-- **Name:** Sara
-- **Age:** 24
-- **Role:** Employed Web Development graduate and potential article contributor
-- **Background:** Wants to give back by sharing career and technical advice with current students while balancing a busy work schedule.
-- **Illustrative quote, not a real user verbatim:** “I’m happy to share what I’ve learned, as long as publishing it doesn’t become another big project.”
+- **Name:** Amine
+- **Age:** 20
+- **Role:** Employed graduate who wants to share his career journey
+- **Background:** Wants to help current learners with career and technical advice while balancing work responsibilities.
+- **Illustrative quote, not a real user verbatim:** “I want to share what I’ve learned, but publishing should fit around my work.”
 
 ### Profile and Daily Context
 
-Sara works in the field and has experience that could help current students. She may share code or technical updates on GitHub or LinkedIn and occasionally answer learners’ questions through messaging. Her time for writing is limited, and she does not want the overhead of setting up or maintaining a personal blog. These habits are informed by the empathy-map themes and need validation.
+Amine is working and has experience that could help current learners. He shares technical snippets on GitHub, and sometimes answers learners’ questions through WhatsApp. His time is limited, and maintaining a personal blog would add work. He wants a manageable way to explain his experience so it can be found and used by future learners.
 
 ### Key Goals and Motivations
 
-- Share useful career lessons and technical knowledge with current students.
-- Give back to the school community and help learners prepare for work.
-- Publish articles without setting up or maintaining a separate blog.
-- Have her contribution presented clearly and associated with her professional profile, if she chooses.
+- Give back to the school community and support current learners.
+- Share career lessons and technical knowledge in a useful format.
+- Make his experience easier to find than posts that disappear in a social feed or answers shared in private messages.
+- Contribute without having to set up or maintain a personal blog.
 
 ### Frustrations and Blockers (Pains)
 
-- Maintaining a personal blog or managing a complicated publishing process takes time.
-- Technical posts shared on social platforms can quickly become difficult to find.
-- Advice shared through messages may not be saved or organized for future learners.
-- She may be uncertain whether her experience is suitable for a public article or what the review process involves.
+- Technical posts on LinkedIn can quickly get lost in the feed.
+- Sharing code on GitHub without an explanation may not give learners enough context.
+- Answers sent through WhatsApp are difficult to archive and reuse.
+- Maintaining a personal blog takes time, and he may be unsure whether his experience is ready to publish.
 
 ### Concrete Usage Scenario
 
-After a busy workday, Sara decides to write about a technical challenge she faced in her first job. She opens the Laureates’ Blog’s contribution form, drafts the article, and saves it to finish later. When it is ready, she submits it for review and receives a clear status or request for edits from the moderator. Once approved, her article is published with her author details and can be found by students searching for related career or technical topics.
+Amine wants to explain a technical lesson from his career to current learners. He drafts an article for the Laureates’ Blog, adds context to a code example, and submits it for review rather than setting up a personal blog. He receives feedback from the moderator, makes any requested changes, and the approved article becomes available for learners to find later.
 
-## Secondary Persona — Karim (Trainer and Moderator)
+## Secondary Persona — Khawla (Trainer and Moderator)
 
 ### Identity
 
-- **Name:** Karim
-- **Age:** 39
+- **Name:** Khawla
+- **Age:** 32
 - **Role:** Trainer and content moderator
-- **Background:** Reviews, validates, and approves graduate articles before publication to ensure editorial quality, technical accuracy, and relevance for students.
-- **Illustrative quote, not a real user verbatim:** “Graduate experiences are valuable to students, and each article should be clear and reliable before it goes live.”
+- **Background:** Reviews and validates graduate articles before publication so that they are relevant and useful to learners.
+- **Illustrative quote, not a real user verbatim:** “Graduate stories can help learners, and articles need a quality review before publication.”
 
 ### Profile and Daily Context
 
-Karim supports learners and maintains a useful connection between the school and its graduates. He may invite graduates to speak with students and follow up on their career paths. As a moderator, he needs to review articles for clarity, relevance, and technical accuracy before they are published. If submissions and communication are handled in separate channels, keeping track of review work may take extra effort.
+Khawla supports learners and maintains connections with graduates. She sometimes invites graduates to class to share their experiences and manually follows graduates’ career progress. As a moderator, she checks that submitted articles are clear, technically sound, and relevant before they are published.
 
 ### Key Goals and Motivations
 
-- Make graduates’ practical knowledge available to current students.
-- Ensure articles are accurate, clear, relevant, and appropriate for publication.
-- Give contributors understandable feedback when changes are needed.
-- Keep the review and publication process organized and manageable.
+- Help learners benefit from graduates’ experience.
+- Ensure articles are accurate, clear, and relevant before publication.
+- Make the review process understandable for contributors.
+- Keep graduate knowledge available beyond informal talks and messages.
 
 ### Frustrations and Blockers (Pains)
 
-- Reviewing and following up on contributions through separate messages can make information difficult to track.
-- Manual follow-up may take time and make the current status of an article unclear.
-- Publishing without a consistent review could reduce the quality or relevance of the content for students.
+- Graduate experiences shared orally may not be archived for future learners.
+- Manually following graduates and contributions takes effort.
+- Without a central tool, useful content and follow-up can be difficult to organize.
+- She needs to review quality before articles go live.
 
 ### Concrete Usage Scenario
 
-Karim receives a notification that Sara has submitted an article. He opens the submission, checks its structure, technical explanations, and relevance to students, then leaves specific feedback where clarification is needed. He marks the article as **Changes Requested**. Sara updates it and resubmits it; Karim reviews the changes, approves the article, and publishes it. The article’s status and feedback remain available in one place throughout the workflow.
+Khawla receives a graduate’s article for review. She checks its technical explanations, clarity, and relevance to current learners. If it needs work, she gives the author specific feedback and tracks the article while revisions are made. Once the article meets the review criteria, she approves it for publication so learners can read and refer to it later.
