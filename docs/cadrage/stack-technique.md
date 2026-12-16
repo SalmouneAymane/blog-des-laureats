@@ -1,6 +1,6 @@
-# Technical Stack & Tooling — Laureates Blog
+# Technical Stack & Tooling — Graduates' Blog
 
-**Project:** Laureates Blog (web and mobile article-reading application)  
+**Project:** Graduates' Blog (web and mobile article-reading application)
 **Methodology:** Agile/Scrum and TDD
 
 ## 1. Technical Requirements

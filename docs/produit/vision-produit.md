@@ -1,4 +1,4 @@
-# Product Vision — Winners' Blog
+# Product Vision — Graduates' Blog
 
 ## 1. Point of View (POV)
 
@@ -11,7 +11,7 @@ The blog brings graduates' experiences together and keeps them accessible over t
 
 ## 2. Product Vision (Product Goal)
 
-For learners, graduates, the teaching team, and recruiters who want to share, discover, and showcase graduates' experiences and skills, the Winners' Blog is a community blog with professional profiles. It preserves advice and career journeys in an accessible place and helps recruiters discover and contact graduates.
+For learners, graduates, the teaching team, and recruiters who want to share, discover, and showcase graduates' experiences and skills, the Graduates' Blog is a community blog with professional profiles. It preserves advice and career journeys in an accessible place and helps recruiters discover and contact graduates.
 
 ## 3. Project Pillars
 
