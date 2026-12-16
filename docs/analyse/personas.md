@@ -11,7 +11,7 @@
 ### Identity
 
 - **Name:** Israa
-- **Age:** 18
+- **Age:** Not specified in the empathy map
 - **Role:** Learner seeking feedback and guidance from graduates
 - **Background:** Preparing for a first internship and technical interviews.
 - **Illustrative quote, not a real user verbatim:** “I want practical advice from graduates so I know what to expect before my first interview.”
@@ -43,7 +43,7 @@ Israa is preparing for her first technical interview. During her commute, she op
 ### Identity
 
 - **Name:** Amine
-- **Age:** 20
+- **Age:** Not specified in the empathy map
 - **Role:** Employed graduate who wants to share his career journey
 - **Background:** Wants to help current learners with career and technical advice while balancing work responsibilities.
 - **Illustrative quote, not a real user verbatim:** “I want to share what I’ve learned, but publishing should fit around my work.”
@@ -75,7 +75,7 @@ Amine wants to explain a technical lesson from his career to current learners. H
 ### Identity
 
 - **Name:** Khawla
-- **Age:** 32
+- **Age:** Not specified in the empathy map
 - **Role:** Trainer and content moderator
 - **Background:** Reviews and validates graduate articles before publication so that they are relevant and useful to learners.
 - **Illustrative quote, not a real user verbatim:** “Graduate stories can help learners, and articles need a quality review before publication.”
