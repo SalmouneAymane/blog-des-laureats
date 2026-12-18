@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog des Lauréats</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=PT+Sans:wght@400;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/preline/dist/preline.css">
+  <script>
+    if (localStorage.getItem("laureats-theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+
+  <style>
+    :root {
+      --text: #020c06;
+      --background: #f4fdf8;
+      --primary: #31de72;
+      --secondary: #80ebe8;
+      --accent: #63d0e6;
+      --surface: #ffffff;
+      --surface-elevated: #eaf8f0;
+      --border: #c7ddd2;
+      --muted: #52665a;
+      --error: #ba1a1a;
+      --on-primary: #020c06;
+      --on-secondary: #020c06;
+      --on-accent: #020c06;
+      --on-error: #ffffff;
+    }
+
+    html.dark {
+      --text: #effff5;
+      --background: #07110b;
+      --primary: #31de72;
+      --secondary: #176e6b;
+      --accent: #63d0e6;
+      --surface: #0d1912;
+      --surface-elevated: #12251a;
+      --border: #294236;
+      --muted: #adc1b4;
+      --on-primary: #020c06;
+      --on-secondary: #effff5;
+      --on-accent: #020c06;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: "PT Sans", sans-serif;
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .font-display { font-family: "Cormorant Garamond", serif; }
+    .font-mono { font-family: "Spline Sans Mono", monospace; }
+    .container-shell { max-width: 1120px; margin-inline: auto; padding-inline: 16px; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+    }
+    .header-shell {
+      min-height: 72px;
+      gap: 24px;
+      justify-content: center;
+    }
+    .brand-link {
+      flex: 0 0 auto;
+      gap: 12px;
+    }
+    .header-navigation {
+      margin-left: 0;
+    }
+    .header-navigation-inner {
+      align-items: center;
+      gap: 24px;
+    }
+    .header-links {
+      align-items: center;
+      gap: 20px;
+    }
+    .header-actions {
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-mark {
+      box-shadow: inset 0 0 0 1px rgba(2, 12, 6, 0.12);
+    }
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    html.dark .sun-icon { display: block; }
+    html.dark .moon-icon { display: none; }
+    .sun-icon { display: none; }
+    .moon-icon { display: block; }
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--background) 94%, var(--secondary)) 0%, var(--background) 100%);
+    }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      right: -140px;
+      top: -170px;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+    }
+    .hero-panel {
+      position: relative;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(99, 208, 230, 0.28), transparent 30%),
+        var(--surface-elevated);
+    }
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      right: -55px;
+      bottom: -72px;
+      border: 18px solid var(--primary);
+      border-radius: 9999px;
+      opacity: 0.28;
+    }
+    .hero-stat {
+      box-shadow: none;
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+    .hero-stat:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .btn-primary:hover { background: #28c864; border-color: #28c864; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .focus-ring:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .article-card { transition: border-color 160ms ease, transform 160ms ease; }
+    .article-card {
+      border-radius: 6px;
+      box-shadow: none;
+    }
+    .article-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .article-card.hidden { display: none; }
+    .card-cover {
+      position: relative;
+      height: 150px;
+      overflow: hidden;
+      background: var(--surface-elevated);
+    }
+    .card-cover::before {
+      content: "";
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      right: -20px;
+      bottom: -34px;
+      border: 12px solid var(--primary);
+      border-radius: 9999px;
+      opacity: 0.38;
+    }
+    .card-cover::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      width: 54%;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--text);
+      opacity: 0.12;
+      box-shadow: 0 -18px 0 var(--text), 0 18px 0 var(--text);
+    }
+    .article-card:nth-child(2n) .card-cover::before {
+      border-width: 8px;
+      border-color: var(--accent);
+      opacity: 0.52;
+    }
+    .article-card:nth-child(3n) .card-cover::before {
+      border-color: var(--secondary);
+    }
+    .article-card:nth-child(1) .card-cover,
+    .article-card:nth-child(5) .card-cover {
+      background: linear-gradient(135deg, var(--secondary), var(--surface-elevated));
+    }
+    .article-card:nth-child(2) .card-cover,
+    .article-card:nth-child(4) .card-cover {
+      background: linear-gradient(135deg, var(--accent), var(--surface-elevated));
+    }
+    .article-card:nth-child(3) .card-cover,
+    .article-card:nth-child(6) .card-cover {
+      background: linear-gradient(135deg, var(--primary), var(--surface-elevated));
+    }
+    .card-category {
+      position: relative;
+      z-index: 2;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(6px);
+    }
+    #empty-state.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header border-b border-[var(--border)]">
+    <nav class="header-shell container-shell flex flex-wrap items-center justify-center" aria-label="Main navigation">
+      <a href="#" class="brand-link flex items-center text-[var(--text)] no-underline" aria-label="Blog des Lauréats home">
+        <span class="brand-mark grid h-9 w-9 place-items-center rounded-[4px] bg-[var(--primary)] font-display text-xl font-bold">L</span>
+        <span class="font-display text-[22px] font-semibold leading-[28px]">Blog des Lauréats</span>
+      </a>
+
+      <button type="button" class="hs-collapse-toggle sm:hidden inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)]"
+        data-hs-collapse="#nav-collapse" aria-controls="nav-collapse" aria-expanded="false" aria-label="Toggle navigation">
+        <svg class="hs-collapse-open:hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg class="hs-collapse-open:block hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <div id="nav-collapse" class="header-navigation hs-collapse hidden w-full basis-full grow overflow-hidden transition-[height] duration-300 sm:block sm:w-auto sm:basis-auto">
+        <div class="header-navigation-inner mt-4 flex flex-col sm:mt-0 sm:flex-row">
+          <div class="header-links flex flex-col sm:flex-row">
+            <a href="#articles" class="px-1 py-2 text-[var(--text)] no-underline hover:text-[var(--accent)]">Articles</a>
+            <a href="#about" class="px-1 py-2 text-[var(--text)] no-underline hover:text-[var(--accent)]">About</a>
+          </div>
+          <div class="header-actions flex">
+          <button id="theme-toggle" type="button" class="theme-toggle inline-flex items-center justify-center" aria-label="Switch to dark mode" title="Toggle dark mode">
+            <svg class="moon-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+            </svg>
+            <svg class="sun-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </button>
+          <a href="/login" class="btn-primary inline-flex items-center justify-center px-4 py-2 no-underline">Espace Lauréat</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section border-b border-[var(--border)]">
+      <div class="container-shell grid grid-cols-1 items-center gap-8 py-8 md:grid-cols-2">
+        <div>
+          <p class="font-mono mb-3 text-[11px] font-medium uppercase tracking-[0.3px] text-[var(--muted)]">Solicode Tanger · Graduate Stories</p>
+          <h1 class="font-display mb-4 text-[28px] font-bold leading-[34px] md:text-[36px] md:leading-[42px]">
+            Learn from real graduate experiences
+          </h1>
+          <p class="mb-6 max-w-[52ch] text-base leading-6 text-[var(--muted)]">
+            Discover practical career advice, technical tutorials, and honest stories from the Solicode community.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#articles" class="btn-primary inline-flex items-center justify-center px-5 py-3 no-underline">Explore articles</a>
+            <a href="#about" class="btn-secondary inline-flex items-center justify-center px-5 py-3 no-underline">About the blog</a>
+          </div>
+        </div>
+
+        <div class="hero-panel rounded-[6px] border border-[var(--border)] p-6">
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="hero-stat rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-4">
+              <strong class="font-display block text-[28px] leading-[34px]">30+</strong>
+              <span class="font-mono text-[11px] text-[var(--muted)]">Graduates</span>
+            </div>
+            <div class="hero-stat rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-4">
+              <strong class="font-display block text-[28px] leading-[34px]">50+</strong>
+              <span class="font-mono text-[11px] text-[var(--muted)]">Articles</span>
+            </div>
+            <div class="hero-stat rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-4">
+              <strong class="font-display block text-[28px] leading-[34px]">100%</strong>
+              <span class="font-mono text-[11px] text-[var(--muted)]">Real stories</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="articles" class="py-8">
+      <div class="container-shell">
+        <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="font-mono mb-2 text-[11px] uppercase tracking-[0.3px] text-[var(--muted)]">Library</p>
+            <h2 class="font-display text-[22px] font-semibold leading-[28px]">Explore graduate articles</h2>
+          </div>
+
+          <label class="relative block w-full md:w-[280px]" for="article-search">
+            <span class="sr-only">Search articles</span>
+            <svg class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
+            </svg>
+            <input id="article-search" type="search" placeholder="Search articles..."
+              class="h-11 w-full rounded-[4px] border border-[var(--border)] bg-[var(--surface)] pl-10 pr-3 text-[14px] text-[var(--text)] placeholder:text-[var(--muted)]">
+          </label>
+        </div>
+
+        <div id="category-filters" class="mb-6 flex gap-2 overflow-x-auto pb-2" aria-label="Article categories">
+          <button type="button" class="filter-chip active shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[13px] font-bold" data-category="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[13px] font-bold" data-category="career" aria-pressed="false">Career Advice</button>
+          <button type="button" class="filter-chip shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[13px] font-bold" data-category="laravel" aria-pressed="false">Laravel Tutorials</button>
+          <button type="button" class="filter-chip shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[13px] font-bold" data-category="integration" aria-pressed="false">Professional Integration</button>
+          <button type="button" class="filter-chip shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[13px] font-bold" data-category="architecture" aria-pressed="false">Architecture</button>
+        </div>
+
+        <div id="article-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="article-card overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)]" data-category="career" data-title="My first technical interview" data-author="Youssef Amrani">
+            <div class="card-cover border-b border-[var(--border)] p-4">
+              <span class="card-category inline-flex rounded-full border border-[var(--border)] px-2 py-1 font-mono text-[11px]">Career Advice</span>
+            </div>
+            <div class="p-4">
+              <h3 class="mb-2 font-sans text-[15px] font-bold leading-[20px]">My first technical interview</h3>
+              <p class="mb-4 text-[14px] leading-[20px] text-[var(--muted)]">A practical checklist of questions, exercises, and mistakes to avoid before your first interview.</p>
+              <div class="flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3">
+                <a href="#graduate-youssef" class="flex items-center gap-2 text-[13px] font-bold text-[var(--text)] no-underline">
+                  <span class="grid h-8 w-8 place-items-center rounded-full bg-[var(--accent)] font-mono text-[11px]">YA</span>
+                  Youssef Amrani
+                </a>
+                <button type="button" class="hs-overlay text-[13px] font-bold text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4" data-hs-overlay="#quick-read-modal" data-article="My first technical interview">Quick read</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="article-card overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)]" data-category="laravel" data-title="Building a clean Laravel service" data-author="Sara Idrissi">
+            <div class="card-cover border-b border-[var(--border)] p-4">
+              <span class="card-category inline-flex rounded-full border border-[var(--border)] px-2 py-1 font-mono text-[11px]">Laravel Tutorial</span>
+            </div>
+            <div class="p-4">
+              <h3 class="mb-2 font-sans text-[15px] font-bold leading-[20px]">Building a clean Laravel service</h3>
+              <p class="mb-4 text-[14px] leading-[20px] text-[var(--muted)]">Organize business logic with a small, testable Laravel service instead of oversized controllers.</p>
+              <div class="flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3">
+                <a href="#graduate-sara" class="flex items-center gap-2 text-[13px] font-bold text-[var(--text)] no-underline">
+                  <span class="grid h-8 w-8 place-items-center rounded-full bg-[var(--primary)] font-mono text-[11px]">SI</span>
+                  Sara Idrissi
+                </a>
+                <button type="button" class="hs-overlay text-[13px] font-bold text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4" data-hs-overlay="#quick-read-modal" data-article="Building a clean Laravel service">Quick read</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="article-card overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)]" data-category="integration" data-title="From bootcamp to my first role" data-author="Amine Benali">
+            <div class="card-cover border-b border-[var(--border)] p-4">
+              <span class="card-category inline-flex rounded-full border border-[var(--border)] px-2 py-1 font-mono text-[11px]">Professional Integration</span>
+            </div>
+            <div class="p-4">
+              <h3 class="mb-2 font-sans text-[15px] font-bold leading-[20px]">From bootcamp to my first role</h3>
+              <p class="mb-4 text-[14px] leading-[20px] text-[var(--muted)]">How to present training projects, write a useful CV, and prepare for the probation period.</p>
+              <div class="flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3">
+                <a href="#graduate-amine" class="flex items-center gap-2 text-[13px] font-bold text-[var(--text)] no-underline">
+                  <span class="grid h-8 w-8 place-items-center rounded-full bg-[var(--secondary)] font-mono text-[11px]">AB</span>
+                  Amine Benali
+                </a>
+                <button type="button" class="hs-overlay text-[13px] font-bold text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4" data-hs-overlay="#quick-read-modal" data-article="From bootcamp to my first role">Quick read</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="article-card overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)]" data-category="architecture" data-title="A simple REST API structure" data-author="Nadia El Mansouri">
+            <div class="card-cover border-b border-[var(--border)] p-4">
+              <span class="card-category inline-flex rounded-full border border-[var(--border)] px-2 py-1 font-mono text-[11px]">Architecture</span>
+            </div>
+            <div class="p-4">
+              <h3 class="mb-2 font-sans text-[15px] font-bold leading-[20px]">A simple REST API structure</h3>
+              <p class="mb-4 text-[14px] leading-[20px] text-[var(--muted)]">A readable folder structure and validation strategy for a small Laravel API.</p>
+              <div class="flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3">
+                <a href="#graduate-nadia" class="flex items-center gap-2 text-[13px] font-bold text-[var(--text)] no-underline">
+                  <span class="grid h-8 w-8 place-items-center rounded-full bg-[var(--primary)] font-mono text-[11px]">NE</span>
+                  Nadia El Mansouri
+                </a>
+                <button type="button" class="hs-overlay text-[13px] font-bold text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4" data-hs-overlay="#quick-read-modal" data-article="A simple REST API structure">Quick read</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="article-card overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)]" data-category="career" data-title="How I built a useful portfolio" data-author="Omar Tazi">
+            <div class="card-cover border-b border-[var(--border)] p-4">
+              <span class="card-category inline-flex rounded-full border border-[var(--border)] px-2 py-1 font-mono text-[11px]">Career Advice</span>
+            </div>
+            <div class="p-4">
+              <h3 class="mb-2 font-sans text-[15px] font-bold leading-[20px]">How I built a useful portfolio</h3>
+              <p class="mb-4 text-[14px] leading-[20px] text-[var(--muted)]">Choose fewer projects, document decisions, and explain the problem you solved.</p>
+              <div class="flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3">
+                <a href="#graduate-omar" class="flex items-center gap-2 text-[13px] font-bold text-[var(--text)] no-underline">
+                  <span class="grid h-8 w-8 place-items-center rounded-full bg-[var(--secondary)] font-mono text-[11px]">OT</span>
+                  Omar Tazi
+                </a>
+                <button type="button" class="hs-overlay text-[13px] font-bold text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4" data-hs-overlay="#quick-read-modal" data-article="How I built a useful portfolio">Quick read</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="article-card overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)]" data-category="laravel" data-title="Testing a Blade feature" data-author="Leila Rahmani">
+            <div class="card-cover border-b border-[var(--border)] p-4">
+              <span class="card-category inline-flex rounded-full border border-[var(--border)] px-2 py-1 font-mono text-[11px]">Laravel Tutorial</span>
+            </div>
+            <div class="p-4">
+              <h3 class="mb-2 font-sans text-[15px] font-bold leading-[20px]">Testing a Blade feature</h3>
+              <p class="mb-4 text-[14px] leading-[20px] text-[var(--muted)]">Write focused feature tests that verify routes, rendered content, and user feedback.</p>
+              <div class="flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3">
+                <a href="#graduate-leila" class="flex items-center gap-2 text-[13px] font-bold text-[var(--text)] no-underline">
+                  <span class="grid h-8 w-8 place-items-center rounded-full bg-[var(--accent)] font-mono text-[11px]">LR</span>
+                  Leila Rahmani
+                </a>
+                <button type="button" class="hs-overlay text-[13px] font-bold text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4" data-hs-overlay="#quick-read-modal" data-article="Testing a Blade feature">Quick read</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="empty-state" class="hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-8 text-center" role="status">
+          <div class="mx-auto mb-3 grid h-10 w-10 place-items-center rounded-full bg-[var(--surface-elevated)]">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
+            </svg>
+          </div>
+          <h3 class="font-display mb-2 text-[22px] font-semibold">No articles found</h3>
+          <p class="mb-4 text-[var(--muted)]">Try another keyword or reset the category filter.</p>
+          <button id="reset-filters" type="button" class="btn-primary px-4 py-2">Reset filters</button>
+        </div>
+
+        <nav class="mt-6 flex items-center justify-center gap-2" aria-label="Pagination">
+          <button type="button" class="h-10 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-3" aria-label="Previous page">Previous</button>
+          <button type="button" class="h-10 w-10 rounded-[4px] border border-[var(--primary)] bg-[var(--primary)] font-bold" aria-current="page">1</button>
+          <button type="button" class="h-10 w-10 rounded-[4px] border border-[var(--border)] bg-[var(--surface)]">2</button>
+          <button type="button" class="h-10 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-3" aria-label="Next page">Next</button>
+        </nav>
+      </div>
+    </section>
+
+    <section id="about" class="border-t border-[var(--border)] bg-[var(--surface)]">
+      <div class="container-shell py-8">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div>
+            <h2 class="font-display text-[22px] font-semibold leading-[28px]">Blog des Lauréats</h2>
+            <p class="mt-2 text-[var(--muted)]">Useful graduate knowledge, preserved and shared with the Solicode community.</p>
+          </div>
+          <div>
+            <h3 class="mb-3 text-[13px] font-bold">Explore</h3>
+            <div class="flex flex-col gap-2">
+              <a href="#articles" class="text-[var(--text)] no-underline hover:text-[var(--accent)]">Articles</a>
+              <a href="/login" class="text-[var(--text)] no-underline hover:text-[var(--accent)]">Espace Lauréat</a>
+            </div>
+          </div>
+          <div>
+            <h3 class="mb-3 text-[13px] font-bold">Community</h3>
+            <div class="flex flex-col gap-2">
+              <a href="#graduate-sara" class="text-[var(--text)] no-underline hover:text-[var(--accent)]">Graduate profiles</a>
+              <a href="#" class="text-[var(--text)] no-underline hover:text-[var(--accent)]">Solicode Tanger</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[var(--border)] bg-[var(--surface)]">
+    <div class="container-shell flex flex-col gap-2 py-6 text-[13px] text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 Blog des Lauréats</p>
+      <p>Built for the Solicode community</p>
+    </div>
+  </footer>
+
+  <div id="quick-read-modal" class="hs-overlay hidden size-full fixed start-0 top-0 z-[80] overflow-x-hidden overflow-y-auto" role="dialog" tabindex="-1" aria-labelledby="quick-read-title" aria-modal="true">
+    <div class="hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-300 mt-0 opacity-0 ease-out transition-all sm:max-w-lg sm:w-full m-3 sm:mx-auto min-h-[calc(100%-1.5rem)] flex items-center">
+      <div class="w-full rounded-[6px] border border-[var(--border)] bg-[var(--surface)]">
+        <div class="flex items-center justify-between border-b border-[var(--border)] p-4">
+          <h3 id="quick-read-title" class="font-display text-[22px] font-semibold">Quick read</h3>
+          <button type="button" class="hs-overlay-close inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-[var(--border)]" aria-label="Close quick read">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="p-4">
+          <p id="quick-read-category" class="font-mono mb-2 text-[11px] uppercase tracking-[0.3px] text-[var(--muted)]">Article preview</p>
+          <p id="quick-read-copy" class="mb-5 text-[var(--text)]">Read the key ideas and practical takeaways in a short overview before opening the full article.</p>
+          <div class="flex justify-end gap-2">
+            <button type="button" class="hs-overlay-close btn-secondary px-4 py-2">Close</button>
+            <button type="button" class="btn-primary px-4 py-2">Read full article</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/preline/dist/preline.js"></script>
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+
+    function syncThemeControl() {
+      const dark = document.documentElement.classList.contains("dark");
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      themeToggle.setAttribute("aria-pressed", String(dark));
+    }
+
+    syncThemeControl();
+    themeToggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      const dark = document.documentElement.classList.contains("dark");
+      localStorage.setItem("laureats-theme", dark ? "dark" : "light");
+      syncThemeControl();
+    });
+
+    const categoryButtons = [...document.querySelectorAll(".filter-chip")];
+    const articles = [...document.querySelectorAll(".article-card")];
+    const searchInput = document.getElementById("article-search");
+    const emptyState = document.getElementById("empty-state");
+    const articleGrid = document.getElementById("article-grid");
+    let activeCategory = "all";
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      articles.forEach((article) => {
+        const categoryMatches = activeCategory === "all" || article.dataset.category === activeCategory;
+        const searchableText = `${article.dataset.title} ${article.dataset.author} ${article.textContent}`.toLowerCase();
+        const searchMatches = !query || searchableText.includes(query);
+        const visible = categoryMatches && searchMatches;
+
+        article.classList.toggle("hidden", !visible);
+        if (visible) visibleCount += 1;
+      });
+
+      emptyState.classList.toggle("hidden", visibleCount !== 0);
+      articleGrid.classList.toggle("hidden", visibleCount === 0);
+    }
+
+    categoryButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        categoryButtons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+
+    document.getElementById("reset-filters").addEventListener("click", () => {
+      activeCategory = "all";
+      searchInput.value = "";
+      categoryButtons.forEach((item) => {
+        const active = item.dataset.category === "all";
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      applyFilters();
+    });
+
+    document.querySelectorAll("[data-article]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById("quick-read-title").textContent = button.dataset.article;
+      });
+    });
+  </script>
+</body>
+</html>
