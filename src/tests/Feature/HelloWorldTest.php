@@ -6,14 +6,14 @@ use Tests\TestCase;
 
 class HelloWorldTest extends TestCase
 {
-    public function test_hello_page_returns_php_and_laravel_versions(): void
+    public function test_hello_world_page_loads_successfully(): void
     {
         $response = $this->get('/hello');
 
         $response
-            ->assertOk()
+            ->assertStatus(200)
             ->assertSee('Blog des Lauréats — Hello World')
-            ->assertSee(PHP_VERSION)
-            ->assertSee(app()->version());
+            ->assertSee('Laravel ' . app()->version())
+            ->assertSee('PHP ' . PHP_VERSION);
     }
 }
