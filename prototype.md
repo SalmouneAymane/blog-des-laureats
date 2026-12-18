@@ -1,5 +1,5 @@
 
-prototype
+prototype :
 Réaliser en autonomie (sans IA générative) un premier exercice complet sous Laravel et PHPUnit : calculer et afficher la **somme de deux variables `x` et `y`** avec un test automatique. 1. **Route et Contrôleur :** Créer une route (ex. `/somme/{x}/{y}`) reliée à un contrôleur qui calcule la somme `$x + $y` et l'envoie à une vue Blade. 2. **Vue Blade :** Créer la vue Blade avec Tailwind CSS pour afficher les valeurs `x`, `y` et le résultat de la somme. 3. **Test automatique PHPUnit :** Écrire un test Feature PHPUnit qui appelle la route avec deux valeurs (ex. `/somme/3/5`) et vérifie le statut HTTP `200` et le résultat (`8`), puis exécuter `php artisan test`.
 Contraintes
 Livrables : 
