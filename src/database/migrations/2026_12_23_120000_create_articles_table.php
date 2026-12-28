@@ -12,12 +12,15 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('slug')->unique();
+            $table->text('excerpt');
             $table->string('author_name');
             $table->string('category');
             $table->json('tags')->nullable();
-            $table->text('content');
+            $table->longText('content');
+            $table->unsignedSmallInteger('reading_time')->default(1);
+            $table->boolean('is_published')->default(false)->index();
             $table->string('status')->default('Draft');
-            $table->timestamp('published_at')->nullable();
+            $table->timestamp('published_at')->nullable()->index();
             $table->timestamps();
         });
     }

@@ -18,9 +18,12 @@ class ArticleFactory extends Factory
             'title' => fake()->sentence(6),
             'slug' => fake()->unique()->slug(),
             'author_name' => fake()->name(),
+            'excerpt' => fake()->paragraph(),
             'category' => 'Career Advice',
             'tags' => ['Laravel', 'Career'],
             'content' => fake()->paragraphs(4, true),
+            'reading_time' => fake()->numberBetween(1, 10),
+            'is_published' => true,
             'status' => 'Published',
             'published_at' => fake()->dateTimeBetween('-1 year', 'now'),
         ];
@@ -29,6 +32,7 @@ class ArticleFactory extends Factory
     public function published(): static
     {
         return $this->state(fn (): array => [
+            'is_published' => true,
             'status' => 'Published',
             'published_at' => now(),
         ]);
@@ -37,6 +41,7 @@ class ArticleFactory extends Factory
     public function draft(): static
     {
         return $this->state(fn (): array => [
+            'is_published' => false,
             'status' => 'Draft',
             'published_at' => null,
         ]);
@@ -45,6 +50,7 @@ class ArticleFactory extends Factory
     public function pending(): static
     {
         return $this->state(fn (): array => [
+            'is_published' => false,
             'status' => 'Pending',
             'published_at' => null,
         ]);
@@ -53,6 +59,7 @@ class ArticleFactory extends Factory
     public function archived(): static
     {
         return $this->state(fn (): array => [
+            'is_published' => false,
             'status' => 'Archived',
             'published_at' => null,
         ]);
