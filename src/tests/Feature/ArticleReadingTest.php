@@ -10,6 +10,42 @@ class ArticleReadingTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_article_model_allows_bulk_creation_for_tutorial_fields(): void
+    {
+        $article = Article::create([
+            'title' => 'Test Tinker',
+            'slug' => 'test-tinker',
+            'excerpt' => 'Short summary',
+            'content' => 'Test content',
+            'author_name' => 'Youssef',
+            'reading_time' => 1,
+            'is_published' => true,
+            'published_at' => now(),
+        ]);
+
+        $this->assertTrue($article->is_published);
+        $this->assertSame(1, $article->reading_time);
+        $this->assertInstanceOf(\DateTimeInterface::class, $article->published_at);
+    }
+
+    public function test_published_scope_excludes_future_articles(): void
+    {
+        Article::factory()->published()->create([
+            'slug' => 'available-now',
+            'published_at' => now()->subMinute(),
+        ]);
+
+        Article::factory()->create([
+            'slug' => 'available-later',
+            'is_published' => true,
+            'status' => 'Published',
+            'published_at' => now()->addDay(),
+        ]);
+
+        $this->assertTrue(Article::published()->where('slug', 'available-now')->exists());
+        $this->assertFalse(Article::published()->where('slug', 'available-later')->exists());
+    }
+
     public function test_home_page_lists_only_published_articles(): void
     {
         Article::factory()->published()->create([

@@ -2,20 +2,37 @@
 
 namespace App\Models;
 
+use Database\Factories\ArticleFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+#[Fillable([
+    'title',
+    'slug',
+    'excerpt',
+    'content',
+    'author_name',
+    'category',
+    'tags',
+    'reading_time',
+    'is_published',
+    'status',
+    'published_at',
+])]
 class Article extends Model
 {
+    /** @use HasFactory<ArticleFactory> */
     use HasFactory;
 
     protected function casts(): array
     {
         return [
             'tags' => 'array',
-            'published_at' => 'datetime',
             'is_published' => 'boolean',
+            'published_at' => 'datetime',
+            'reading_time' => 'integer',
         ];
     }
 
@@ -23,8 +40,8 @@ class Article extends Model
     {
         return $query
             ->where('is_published', true)
-            ->where('status', 'Published')
-            ->whereNotNull('published_at');
+            ->whereNotNull('published_at')
+            ->where('published_at', '<=', now());
     }
 
     public function getReadingTimeMinutesAttribute(): int

@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->text('excerpt');
             $table->string('author_name');
-            $table->string('category');
+            $table->string('category')->nullable();
             $table->json('tags')->nullable();
             $table->longText('content');
             $table->unsignedSmallInteger('reading_time')->default(1);
