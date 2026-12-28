@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Article;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
  * @extends Factory<Article>
@@ -14,18 +15,21 @@ class ArticleFactory extends Factory
 
     public function definition(): array
     {
+        $title = fake()->unique()->sentence(6);
+        $content = implode("\n\n", fake()->paragraphs(5));
+
         return [
-            'title' => fake()->sentence(6),
-            'slug' => fake()->unique()->slug(),
+            'title' => $title,
+            'slug' => Str::slug($title).'-'.Str::lower(Str::random(4)),
+            'excerpt' => fake()->paragraph(2),
+            'content' => $content,
             'author_name' => fake()->name(),
-            'excerpt' => fake()->paragraph(),
             'category' => 'Career Advice',
             'tags' => ['Laravel', 'Career'],
-            'content' => fake()->paragraphs(4, true),
-            'reading_time' => fake()->numberBetween(1, 10),
+            'reading_time' => max(1, (int) ceil(str_word_count($content) / 200)),
             'is_published' => true,
             'status' => 'Published',
-            'published_at' => fake()->dateTimeBetween('-1 year', 'now'),
+            'published_at' => now()->subDays(fake()->numberBetween(1, 30)),
         ];
     }
 
