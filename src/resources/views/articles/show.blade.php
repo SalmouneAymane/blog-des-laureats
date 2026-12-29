@@ -8,7 +8,7 @@
 </head>
 <body class="min-h-screen bg-[#f4fdf8] text-[#020c06]">
     <main class="mx-auto max-w-3xl px-4 py-10">
-        <a class="text-sm text-emerald-700 hover:underline" href="{{ route('articles.index') }}">Back to articles</a>
+        <a class="text-sm text-emerald-700 hover:underline" href="{{ route('home') }}">Back to articles</a>
 
         <article class="mt-6 rounded border border-slate-200 bg-white p-6 sm:p-8">
             <p class="text-sm font-semibold text-emerald-700">{{ $article->category }}</p>

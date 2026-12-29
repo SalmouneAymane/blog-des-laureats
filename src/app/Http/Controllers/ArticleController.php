@@ -2,30 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Article;
+use App\Services\ArticleService;
 use Illuminate\Contracts\View\View;
 
 class ArticleController extends Controller
 {
-    public function index(): View
-    {
-        $articles = Article::published()
-            ->latest('published_at')
-            ->get();
-
-        return view('articles.index', [
-            'articles' => $articles,
-        ]);
+    public function __construct(
+        private readonly ArticleService $articleService
+    ) {
     }
 
-    public function show(string $slug): View
+    public function show(int $id): View
     {
-        $article = Article::published()
-            ->where('slug', $slug)
-            ->firstOrFail();
+        $article = $this->articleService->getPublishedArticleOrFail($id);
 
-        return view('articles.show', [
-            'article' => $article,
-        ]);
+        return view('articles.show', compact('article'));
     }
 }

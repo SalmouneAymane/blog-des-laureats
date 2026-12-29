@@ -18,7 +18,7 @@
                     <article class="rounded border border-slate-200 bg-white p-5">
                         <p class="text-sm text-slate-600">{{ $article->category }}</p>
                         <h2 class="mt-2 text-xl font-bold">
-                            <a class="hover:text-emerald-700" href="{{ route('articles.show', $article->slug) }}">
+                            <a class="hover:text-emerald-700" href="{{ route('articles.show', $article->id) }}">
                                 {{ $article->title }}
                             </a>
                         </h2>

@@ -72,7 +72,7 @@ class ArticleReadingTest extends TestCase
             'content' => 'This is the complete article content.',
         ]);
 
-        $this->get(route('articles.show', $article->slug))
+        $this->get(route('articles.show', $article->id))
             ->assertOk()
             ->assertSee('Complete Reading Test')
             ->assertSee('Test Author')
@@ -88,16 +88,20 @@ class ArticleReadingTest extends TestCase
             'pending',
             'archived',
         ] as $state) {
-            $article = Article::factory()->{$state}()->create([
-                'slug' => $state . '-article',
-            ]);
+            $article = Article::factory()->{$state}()->create();
 
-            $this->get(route('articles.show', $article->slug))
+            $this->get(route('articles.show', $article->id))
                 ->assertNotFound();
         }
     }
 
     public function test_unknown_article_returns_not_found(): void
+    {
+        $this->get('/articles/999999')
+            ->assertNotFound();
+    }
+
+    public function test_article_detail_route_requires_a_numeric_id(): void
     {
         $this->get('/articles/unknown-article')
             ->assertNotFound();
